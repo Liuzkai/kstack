@@ -1,0 +1,43 @@
+{
+  "user_facing_docs": [
+    "README.md",
+    "CHANGELOG.md",
+    "PRUNE_CHECKLIST.md",
+    "docs/**"
+  ],
+  "non_english_whitelist": [],
+  "legacy_whitelist": [
+    "skills/doctor/**"
+  ],
+  "legacy_terms": [
+    "poteto-mode",
+    "poteto-agent",
+    "pstack",
+    ".cursor-plugin",
+    "~/.cursor/",
+    ".cursor/skills",
+    ".cursor/rules",
+    "pstack-models.mdc",
+    "cursor-team-kit",
+    "Bugbot",
+    "comment-sicko",
+    "setup-pstack",
+    "poteto-help",
+    "automate-me",
+    "make-bot-ui",
+    "ketchup-video",
+    "no-comments",
+    "opening-a-pr",
+    "Opening a PR",
+    "worktree-cleanup",
+    "trace-forensics",
+    "autonomous-run",
+    "autopilot-full",
+    "autopilot-stack",
+    "authoring-a-skill",
+    "maintain-verification-skill",
+    "maintain-formal-verification-skill",
+    "create-formal-verification-skill",
+    "statechart"
+  ]
+}

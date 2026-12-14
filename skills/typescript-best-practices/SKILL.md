@@ -7,7 +7,7 @@ disable-model-invocation: true
 
 # TypeScript best practices
 
-Apply the **type-system-discipline** principle skill first.
+Make illegal states unrepresentable, parse external data at boundaries, and exhaust variants.
 
 | Rule | Summary |
 |------|---------|
