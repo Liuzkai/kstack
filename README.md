@@ -19,7 +19,7 @@ kstack/
 │   │   └── playbooks/                  # 13 个场景剧本
 │   ├── doctor/                         # Skill 库健康检查（含无头校验脚本与语言白名单）
 │   ├── principle-*/                    # 12 条核心工程原则（按需懒加载）
-│   └── <skill>/                        # 23 个专项能力 Skill
+│   └── <skill>/                        # 24 个专项能力 Skill
 ├── PRUNE_CHECKLIST.md                  # 初始精简决策记录
 └── README.md                           # 本说明（面向用户，使用中文）
 ```
@@ -35,11 +35,11 @@ kstack/
   - 性能与评测：`perf-issue`、`hillclimb`、`eval`
   - 断点续接：`pause-safely`、`session-pickup`
 
-### 2. 专项 Skill（24 个，含 `doctor`）
+### 2. 专项 Skill（25 个，含 `doctor`）
 - **需求与澄清**：`in-your-own-words`、`sharpen`、`reframe`
 - **代码理解与同步**：`how`、`why`、`teach`、`recall`、`ketchup`
 - **设计与并行**：`architect`、`arena`、`swarm`、`figure-it-out`
-- **验证与评审**：`interrogate`、`blast-radius`、`benchmark-checklist`、`create-verification-skill`、`show-me-your-work`
+- **验证与评审**：`interrogate`、`blast-radius`、`benchmark-checklist`、`create-verification-skill`、`statechart`、`show-me-your-work`
 - **规范与演进**：`correct`、`reflect`、`no-prose`、`unslop`、`technical-writing`、`typescript-best-practices`
 - **库健康检查**：`doctor`
 

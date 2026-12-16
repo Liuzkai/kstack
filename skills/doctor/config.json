@@ -37,7 +37,6 @@
     "authoring-a-skill",
     "maintain-verification-skill",
     "maintain-formal-verification-skill",
-    "create-formal-verification-skill",
-    "statechart"
+    "create-formal-verification-skill"
   ]
 }

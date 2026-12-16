@@ -20,7 +20,7 @@
 
 ### 2. 高门槛 / 特定领域专用（非形式化验证场景建议删除，4 个）
 
-- [x] `skills/statechart/` — 仅用于校验 TLA+ / Lean 4 并生成 Mermaid，附带 500+ 个测试语料文件，占全仓库绝大部分体积（[原文](https://github.com/Liuzkai/kstack/blob/main/skills/statechart/SKILL.md)）
+- [ ] `skills/statechart/` — 仅用于校验 TLA+ / Lean 4 并生成 Mermaid，附带 500+ 个测试语料文件，占全仓库绝大部分体积（[原文](https://github.com/Liuzkai/kstack/blob/main/skills/statechart/SKILL.md)）
 - [x] `skills/create-formal-verification-skill/` — 生成 TLA+/Lean 4 形式化验证 Skill，门槛高，仅分布式/并发协议等强不变量场景值得用（[原文](https://github.com/Liuzkai/kstack/blob/main/skills/create-formal-verification-skill/SKILL.md)）
 - [x] `skills/maintain-formal-verification-skill/` — 配套维护形式化模型，若不引入形式化验证应一并删除（[原文](https://github.com/Liuzkai/kstack/blob/main/skills/maintain-formal-verification-skill/SKILL.md)）
 - [x] `skills/maintain-verification-skill/` — 定期全量实跑并自动提 PR 校准功能地图，前期验证体系未稳定时用不上（[原文](https://github.com/Liuzkai/kstack/blob/main/skills/maintain-verification-skill/SKILL.md)）
