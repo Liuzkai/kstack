@@ -1,0 +1,6 @@
+{
+  "name": "kstack",
+  "version": "0.1.0",
+  "description": "Route engineering tasks through k-mode, with bundled playbooks, principles and specialist skills.",
+  "skills": "./skills/k-mode/"
+}

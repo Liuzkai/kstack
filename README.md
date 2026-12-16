@@ -6,10 +6,57 @@
 
 ---
 
+## 在 Codex 中安装
+
+整套工具以一个插件安装。Codex 的 Skill 列表只显示 `kstack:k-mode`，其余 37 个 Skill 由入口按需读取。请避免再把 `skills/` 复制或链接到全局 Skill 目录，否则可能出现重复入口。
+
+### 从 GitHub 安装
+
+在支持 `codex plugin` 的终端中运行以下两条命令。第一条注册插件源，第二条安装 kstack。
+
+```sh
+codex plugin marketplace add Liuzkai/kstack --ref main
+codex plugin add kstack@kind-local
+```
+
+新开一个 Codex 会话，输入 `$` 选择 `kstack:k-mode`。例如可用下面的提示检查内部 Skill 是否可读。
+
+```text
+$kstack:k-mode 读取内置 architect，列出它要求的设计步骤，先不要修改代码。
+```
+
+如果宿主没有注册 `k-agent`，k-mode 会让普通子 Agent 读取包内的 `agents/k-agent.md`。宿主不支持委派时，由主会话继续处理并标明未完成的独立评审。
+
+### 更新或卸载
+
+从 GitHub 更新时，先刷新插件源，再安装最新快照。
+
+```sh
+codex plugin marketplace upgrade kind-local
+codex plugin add kstack@kind-local
+```
+
+卸载整个插件只需运行 `codex plugin remove kstack@kind-local`。如需同时移除插件源，再运行 `codex plugin marketplace remove kind-local`。
+
+### 本地开发
+
+本地源与 GitHub 源共用 `kind-local`，两种方式任选一种。在仓库根目录执行以下命令，以已提交的文件生成干净的本地安装源，避免把工作区的 `.git`、依赖目录和未跟踪文件复制进插件缓存。
+
+```powershell
+git archive --format=zip --output=../kstack-local.zip HEAD
+Expand-Archive -LiteralPath ../kstack-local.zip -DestinationPath ../kstack-local
+codex plugin marketplace add ../kstack-local
+codex plugin add kstack@kind-local
+```
+
+请使用空的解压目录并保留它作为插件源。更新时用新快照替换该目录的内容，再运行 `codex plugin add kstack@kind-local`。安装后可通过 `/skills` 检查 kstack 是否仅有一个入口。
+
 ## 目录结构
 
 ```text
 kstack/
+├── .agents/plugins/marketplace.json    # Codex 插件源
+├── .codex-plugin/plugin.json           # 只暴露 skills/k-mode/
 ├── agents/
 │   └── k-agent.md                      # 通用执行子 Agent 包装器（加载 k-mode）
 ├── skills/
@@ -29,7 +76,7 @@ kstack/
 ## 核心能力清单
 
 ### 1. 主控与剧本（`skills/k-mode/`）
-- **入口**：`/k-mode`，根据任务自动匹配以下 13 个剧本并展开待办：
+- **入口**：Codex 插件使用 `$kstack:k-mode`，支持斜杠命令的独立安装可使用 `/k-mode`。根据任务匹配以下 13 个剧本并展开待办：
   - 调研与诊断：`investigation`、`runtime-forensics`
   - 开发与重构：`feature`、`bug-fix`、`refactoring`、`prototype`、`visual-parity`、`multi-phase-plan`
   - 性能与评测：`perf-issue`、`hillclimb`、`eval`
@@ -51,7 +98,7 @@ kstack/
 
 ---
 
-## 语言规范与健康检查（`/doctor`）
+## 语言规范与健康检查
 
 除面向用户的文档（如 `README.md`、`CHANGELOG.md`、`docs/**`）外，**所有 Skill、Playbook、Principle 与 Agent 定义一律使用英文撰写**。
 

@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # k-mode
 
-Bundled skills live at `../<name>/SKILL.md` from this file, so put this file's absolute path in every `k-agent` prompt.
+In Codex, `$kstack:k-mode` is the single entry point. Resolve paths from this file's directory, even when the working directory is a different project. When a task calls for a bundled skill, read `../<name>/SKILL.md` on demand. Resolve that skill's scripts and references from its own directory. No separate installation is required.
 
 ## Non-negotiables
 
@@ -69,7 +69,7 @@ Read the leaf skill in full for any principle you apply. Each entry names when i
 
 ## Subagents
 
-**Use `k-agent` for any subagent you spawn directly inside a playbook step.** The session that receives `/k-mode` runs the playbook itself. Routed workflow skills (`interrogate`, `swarm`) set their own worker role. Respect it.
+The session that receives k-mode runs the playbook itself. For direct playbook delegates, use the registered `k-agent` role when available. Otherwise, give a standard worker the absolute path to [k-agent.md](../../agents/k-agent.md) and ask it to read that file immediately after `worker.md`. In either case, include the absolute path to this SKILL.md. If delegation is unavailable, run the step locally and flag any independent review that could not run. Routed workflows (`interrogate`, `swarm`) keep their own worker roles.
 
 **Defaults for subagent calls.** Run in the background when supported, pass file pointers instead of inlined bulk context, and match the model and reasoning budget to the job:
 
