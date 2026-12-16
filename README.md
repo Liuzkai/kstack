@@ -6,9 +6,47 @@
 
 ---
 
-## 在 Codex 中安装
+## 快速安装
 
-整套工具以一个插件安装。Codex 的 Skill 列表只显示 `kstack:k-mode`，其余 37 个 Skill 由入口按需读取。请避免再把 `skills/` 复制或链接到全局 Skill 目录，否则可能出现重复入口。
+[下载完整 ZIP](https://github.com/Liuzkai/kstack/archive/refs/heads/main.zip) 并解压，或克隆本仓库。安装器需要 Python 3.9 或更高版本，只用标准库。选择 Codex 时还需要支持 `codex plugin` 的 Codex CLI 和能访问 GitHub 的 Git 环境。
+
+**Windows** 双击解压目录中的 `install.cmd`。选择操作，再输入目标编号，多个编号用空格分隔。输入 `all` 选择全部，直接回车取消。**macOS 和 Linux** 在仓库根目录执行 `python3 install.py`，使用同一菜单。
+
+| 目标 | 安装位置或插件 ID | 如何调用 |
+|---|---|---|
+| `codex` | `kstack@kind-local` | `$kstack:k-mode` |
+| `claude` | `~/.claude/skills/k-mode/` | Claude Code 中输入 `/k-mode` |
+| `antigravity` | `~/.gemini/config/skills/k-mode/` | 在 App 或 CLI 中选择或提及 `k-mode` |
+| `pi` | `~/.pi/agent/skills/k-mode/` | `/reload` 后输入 `/skill:k-mode` |
+| `codebuddy` | `~/.codebuddy/skills/k-mode/` | 在 CodeBuddy 中选择 `k-mode` |
+| `workbuddy` | `~/.workbuddy/skills/k-mode/` | 在 WorkBuddy 的技能列表中启用 `k-mode` |
+
+Claude Code 和 Pi 分别支持环境变量 `CLAUDE_CONFIG_DIR` 和 `PI_CODING_AGENT_DIR`。安装后新开会话。列表未刷新时重启客户端。
+
+### 从命令行选择客户端
+
+以下命令适用于 Windows。macOS 和 Linux 将 `python` 换成 `python3`。Windows 也可用 `.\install.cmd` 代替 `python install.py`。
+
+```sh
+python install.py install all --dry-run
+python install.py install claude pi antigravity
+python install.py install codex codebuddy workbuddy
+python install.py status
+python install.py update all
+python install.py uninstall pi
+```
+
+- `--dry-run` 预览操作，不向客户端安装或删除文件。安装全部可用 `python install.py install all`，无需逐个安装内部 Skill。
+- Codex 沿用 GitHub 市场，已安装时保留启用状态。更新使用市场的远端版本，卸载保留市场。若 `kind-local` 已指向其他源，安装器会停止处理该目标。
+- 其他五个客户端各安装一份自包含的用户级 Skill。唯一入口为 `k-mode/SKILL.md`，内部说明在 `references/kstack/skills/*/GUIDE.md`。包内保留脚本、剧本、原则和 Agent 定义，省略 statechart 的开发测试数据。个别工具如 statechart 仍需其运行时。
+- 这五份安装从**当前解压目录或本地仓库**复制，不会跟随 GitHub 自动更新。更新前先解压新版 ZIP 或运行 `git pull --ff-only`，再执行 `python install.py update all`。未安装的客户端会跳过。
+- 安装器校验本地副本的文件摘要。如果同名目录来自其他工具或内容已修改，它会保留目录并报告冲突。请先备份并移走冲突目录，再安装。各目标独立执行，任一失败时程序返回非零退出码。
+
+开发者可在仓库根目录运行 `python -B -m unittest discover -s tests -v`。测试使用临时目录和模拟的 Codex 命令，不修改真实客户端。
+
+## 手动管理 Codex 插件
+
+使用上面的安装器后无需重复操作。插件清单指定 `skills/k-mode/` 为入口。部分 Work Mode 版本仍会列出包内的其他 Skill。请避免再把 `skills/` 复制或链接到全局目录。
 
 ### 从 GitHub 安装
 
@@ -49,12 +87,15 @@ codex plugin marketplace add ../kstack-local
 codex plugin add kstack@kind-local
 ```
 
-请使用空的解压目录并保留它作为插件源。更新时用新快照替换该目录的内容，再运行 `codex plugin add kstack@kind-local`。安装后可通过 `/skills` 检查 kstack 是否仅有一个入口。
+请使用空的解压目录并保留它作为插件源。更新时用新快照替换该目录的内容，再运行 `codex plugin add kstack@kind-local`。安装后可通过 `/skills` 检查 `kstack:k-mode` 是否可用。
 
 ## 目录结构
 
 ```text
 kstack/
+├── install.cmd                         # Windows 安装菜单
+├── install.py                          # 跨平台安装器
+├── tests/test_install.py               # 安装器回归测试
 ├── .agents/plugins/marketplace.json    # Codex 插件源
 ├── .codex-plugin/plugin.json           # 只暴露 skills/k-mode/
 ├── agents/
